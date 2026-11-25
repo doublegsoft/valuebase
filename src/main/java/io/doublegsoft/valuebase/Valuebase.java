@@ -23,6 +23,18 @@ public class Valuebase {
 
   public ActionDefinition action(String expr) {
     ActionDefinition retVal = new ActionDefinition();
+    if (expr.startsWith("$")) {
+      retVal.setType(ActionType.getActionType("$"));
+      String str = expr.substring(1);
+      String[] vals = str.split("\\.");
+      retVal.setResource(vals[0].trim());
+      if (vals.length > 1) {
+        retVal.setMethod(vals[1].trim());
+      } else {
+        retVal.setMethod("");
+      }
+      return retVal;
+    }
     CharStream input = CharStreams.fromString(expr);
     io.doublegsoft.valuebase.ValuebaseLexer lexer = new io.doublegsoft.valuebase.ValuebaseLexer(input);
     CommonTokenStream tokens = new CommonTokenStream(lexer);
