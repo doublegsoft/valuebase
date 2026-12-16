@@ -14,7 +14,14 @@ public class Valuebase {
     CommonTokenStream tokens = new CommonTokenStream(lexer);
     io.doublegsoft.valuebase.ValuebaseParser parser = new io.doublegsoft.valuebase.ValuebaseParser(tokens);
     io.doublegsoft.valuebase.ValuebaseParser.Valuebase_urlContext ctx = parser.valuebase_url();
-    retVal.setResource(ctx.obj.getText());
+    String res = ctx.obj.getText();
+    if (res.contains(".")) {
+      String[] strs = res.split("\\.");
+      retVal.setResource(strs[0]);
+      retVal.setSubresource(strs[1]);
+    } else {
+      retVal.setResource(res);
+    }
     for (io.doublegsoft.valuebase.ValuebaseParser.Valuebase_url_paramContext ctxParam : ctx.valuebase_url_param()) {
       retVal.addParam(createParam(ctxParam));
     }
